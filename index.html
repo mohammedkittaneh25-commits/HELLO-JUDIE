@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Quick Question</title>
+
+  <style>
+    body {
+      height: 100vh;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(270deg, #ff9a9e, #fad0c4, #a1c4fd, #c2e9fb);
+      background-size: 800% 800%;
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+      animation: gradientBG 15s ease infinite;
+    }
+
+    @keyframes gradientBG {
+      0% {background-position:0% 50%;}
+      50% {background-position:100% 50%;}
+      100% {background-position:0% 50%;}
+    }
+
+    /* ☀️ SUN */
+    .sun {
+      position: fixed;
+      top: 60px;
+      right: 80px;
+      width: 120px;
+      height: 120px;
+      background: radial-gradient(circle, #ffd93d, #fbbf24);
+      border-radius: 50%;
+      box-shadow: 0 0 60px rgba(255, 200, 0, 0.6);
+      display: none;
+      z-index: 0;
+    }
+
+    .ray {
+      position: absolute;
+      width: 6px;
+      height: 40px;
+      background: rgba(255, 215, 0, 0.8);
+      top: -35px;
+      left: 50%;
+      transform-origin: center 95px;
+      animation: spin 8s linear infinite;
+    }
+
+    .ray:nth-child(1) { transform: rotate(0deg); }
+    .ray:nth-child(2) { transform: rotate(45deg); }
+    .ray:nth-child(3) { transform: rotate(90deg); }
+    .ray:nth-child(4) { transform: rotate(135deg); }
+    .ray:nth-child(5) { transform: rotate(180deg); }
+    .ray:nth-child(6) { transform: rotate(225deg); }
+    .ray:nth-child(7) { transform: rotate(270deg); }
+    .ray:nth-child(8) { transform: rotate(315deg); }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.9);
+      padding: 40px 30px;
+      border-radius: 20px;
+      text-align: center;
+      width: 360px;
+      position: relative;
+      z-index: 1;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    }
+
+    h2 {
+      margin-bottom: 25px;
+    }
+
+    button {
+      padding: 12px 24px;
+      border: none;
+      border-radius: 25px;
+      font-size: 16px;
+      cursor: pointer;
+      margin: 10px;
+      transition: transform 0.15s ease;
+    }
+
+    button:hover {
+      transform: scale(1.08);
+    }
+
+    #yes {
+      background: #22c55e;
+      color: white;
+    }
+
+    #no {
+      position: absolute;
+      background: #ddd;
+      color: #333;
+    }
+
+    .note {
+      font-size: 14px;
+      margin-top: 10px;
+      color: #555;
+    }
+
+    .yay {
+      display: none;
+      font-size: 32px;
+      margin-top: 20px;
+      font-weight: bold;
+    }
+
+    .meme {
+      display: none;
+      margin-top: 15px;
+      width: 100%;
+    }
+
+    .meme img {
+      width: 100%;
+      border-radius: 12px;
+    }
+
+    .freckle-note {
+      display: none;
+      margin-top: 12px;
+      font-size: 14px;
+      color: #666;
+      font-style: italic;
+    }
+
+    .confetti {
+      position: fixed;
+      font-size: 24px;
+      pointer-events: none;
+      animation: float 3s linear forwards;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(-120vh) rotate(360deg); opacity: 0; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ☀️ SUN -->
+  <div class="sun" id="sun">
+    <div class="ray"></div><div class="ray"></div><div class="ray"></div><div class="ray"></div>
+    <div class="ray"></div><div class="ray"></div><div class="ray"></div><div class="ray"></div>
+  </div>
+
+  <div class="card">
+    <h2>Will u go out with me? 😄✨</h2>
+
+    <button id="yes">Yes 😆🎉</button>
+    <button id="no">No 🙈</button>
+
+    <div class="note">(the “No” button is a bit shy 😳)</div>
+
+    <div class="yay" id="yay">YAAAY!!! 🎉🥳🌟</div>
+
+    <div class="meme" id="meme">
+      <img src="https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif" alt="celebration">
+    </div>
+
+    <div class="freckle-note" id="freckleNote">
+      i put this sun here to make ur freckles shine more hehe ☀️✨
+    </div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("no");
+    const yesBtn = document.getElementById("yes");
+    const card = document.querySelector(".card");
+
+    const confettiEmojis = ["🎉","🥳","✨","💖","🌟","🎈"];
+
+    function moveNo() {
+      const rect = card.getBoundingClientRect();
+      const x = Math.random() * (rect.width - noBtn.offsetWidth);
+      const y = Math.random() * (rect.height - noBtn.offsetHeight);
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    }
+
+    function spawnConfetti() {
+      const confetti = document.createElement("div");
+      confetti.className = "confetti";
+      confetti.textContent = confettiEmojis[Math.floor(Math.random() * confettiEmojis.length)];
+      confetti.style.left = Math.random() * window.innerWidth + "px";
+      confetti.style.fontSize = (16 + Math.random() * 24) + "px";
+      document.body.appendChild(confetti);
+      setTimeout(() => confetti.remove(), 3000);
+    }
+
+    noBtn.addEventListener("mouseenter", moveNo);
+    noBtn.addEventListener("touchstart", moveNo);
+
+    yesBtn.addEventListener("click", () => {
+      yesBtn.remove();
+      noBtn.remove();
+      document.querySelector(".note").remove();
+
+      document.getElementById("yay").style.display = "block";
+      document.getElementById("meme").style.display = "block";
+      document.getElementById("freckleNote").style.display = "block";
+      document.getElementById("sun").style.display = "block";
+
+      for (let i = 0; i < 50; i++) {
+        setTimeout(spawnConfetti, i * 80);
+      }
+    });
+  </script>
+
+</body>
+</html>
